@@ -3,6 +3,7 @@ package net.shadowtek.civilfrontiercore.neoforge.init;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -18,8 +19,9 @@ public class BlockInit {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(CivilFrontierCoreMod.MOD_ID);
 
-    public static final DeferredBlock<Block> ROAD = registerBlock("asphalt_road",
-            () -> new RoadBlock(BlockBehaviour.Properties.of().noOcclusion()));
+    public static final DeferredBlock<Block> ROAD = registerBlock("basic_road",
+            () -> new RoadBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0F).sound(SoundType.STONE)));
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {

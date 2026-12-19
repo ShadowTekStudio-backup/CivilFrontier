@@ -19,7 +19,7 @@ public class RoadBlockItem extends BlockItem {
     public RoadBlockItem(Block block, Properties properties) {
         super(block, properties);
     }
-
+/*
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack itemstack = player.getItemInHand(usedHand);
@@ -55,7 +55,7 @@ public class RoadBlockItem extends BlockItem {
 
         return super.useOn(pContext);
     }
-
+*/
 
 
 

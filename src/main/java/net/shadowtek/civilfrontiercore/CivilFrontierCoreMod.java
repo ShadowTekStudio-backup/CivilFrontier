@@ -1,5 +1,10 @@
 package net.shadowtek.civilfrontiercore;
 
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.shadowtek.civilfrontiercore.neoforge.init.BlockInit;
+import net.shadowtek.civilfrontiercore.neoforge.init.ItemInit;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -19,11 +24,26 @@ public class CivilFrontierCoreMod {
     public static final Logger LOGGER = LogUtils.getLogger();
     public CivilFrontierCoreMod(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+
         NeoForge.EVENT_BUS.register(this);
+
+        BlockInit.register(modEventBus);
+        ItemInit.register(modEventBus);
+
+        modEventBus.addListener(this::addCreative);
+
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
     private void commonSetup(FMLCommonSetupEvent event) {
     }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(BlockInit.ROAD);
+        }
+    }
+
+
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
     }
