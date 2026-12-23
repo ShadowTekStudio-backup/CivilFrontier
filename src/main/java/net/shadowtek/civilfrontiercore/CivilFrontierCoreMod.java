@@ -4,6 +4,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.shadowtek.civilfrontiercore.neoforge.init.BlockInit;
+import net.shadowtek.civilfrontiercore.neoforge.init.DataComponentsInit;
 import net.shadowtek.civilfrontiercore.neoforge.init.ItemInit;
 import org.slf4j.Logger;
 
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 @Mod(CivilFrontierCoreMod.MOD_ID)
 public class CivilFrontierCoreMod {
-    public static final String MOD_ID = "civilfrontiercoremod";
+    public static final String MOD_ID = "civilfrontiercore";
     public static final Logger LOGGER = LogUtils.getLogger();
     public CivilFrontierCoreMod(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
@@ -29,6 +30,7 @@ public class CivilFrontierCoreMod {
 
         BlockInit.register(modEventBus);
         ItemInit.register(modEventBus);
+        DataComponentsInit.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
 

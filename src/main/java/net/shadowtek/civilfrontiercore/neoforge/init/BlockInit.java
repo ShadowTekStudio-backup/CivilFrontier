@@ -19,7 +19,7 @@ public class BlockInit {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(CivilFrontierCoreMod.MOD_ID);
 
-    public static final DeferredBlock<Block> ROAD = registerBlock("basic_road",
+    public static final DeferredBlock<Block> ROAD = registerBlockWithoutItem("basic_road",
             () -> new RoadBlock(BlockBehaviour.Properties.of()
                     .strength(3.0F).sound(SoundType.STONE)));
 
@@ -27,6 +27,11 @@ public class BlockInit {
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn);
+        return toReturn;
+    }
+
+    private static <T extends Block> DeferredBlock<T> registerBlockWithoutItem(String name, Supplier<T> block) {
+        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         return toReturn;
     }
 
