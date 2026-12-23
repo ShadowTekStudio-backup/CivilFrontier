@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "civilfrontiercore:block/road_collision" }
+  }
+}

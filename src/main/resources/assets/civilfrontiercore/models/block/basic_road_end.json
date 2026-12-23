@@ -1,0 +1,7 @@
+{
+  "parent": "civilfrontiercore:block/basic_road",
+  "textures": {
+    "all": "civilfrontiercore:block/basic_road_end",
+    "particle": "civilfrontiercore:block/basic_road_end"
+  }
+}

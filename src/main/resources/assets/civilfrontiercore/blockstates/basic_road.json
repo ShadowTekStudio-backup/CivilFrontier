@@ -1,7 +1,66 @@
 {
   "variants": {
-    "": {
+    "connections=0,axis=z": {
       "model": "civilfrontiercore:block/basic_road"
+    },
+    "connections=0,axis=x": {
+      "model": "civilfrontiercore:block/basic_road",
+      "y": 90
+    },
+    "connections=1": {
+      "model": "civilfrontiercore:block/basic_road_end",
+      "y": 180
+    },
+    "connections=2": {
+      "model": "civilfrontiercore:block/basic_road_end",
+      "y": 270
+    },
+    "connections=3": {
+      "model": "civilfrontiercore:block/basic_road_corner",
+      "y": 180
+    },
+    "connections=4": {
+      "model": "civilfrontiercore:block/basic_road_end"
+    },
+    "connections=5": {
+      "model": "civilfrontiercore:block/basic_road"
+    },
+    "connections=6": {
+      "model": "civilfrontiercore:block/basic_road_corner",
+      "y": 270
+    },
+    "connections=7": {
+      "model": "civilfrontiercore:block/basic_road_t",
+      "y": 270
+    },
+    "connections=8": {
+      "model": "civilfrontiercore:block/basic_road_end",
+      "y": 90
+    },
+    "connections=9": {
+      "model": "civilfrontiercore:block/basic_road_corner",
+      "y": 90
+    },
+    "connections=10": {
+      "model": "civilfrontiercore:block/basic_road",
+      "y": 90
+    },
+    "connections=11": {
+      "model": "civilfrontiercore:block/basic_road_t",
+      "y": 180
+    },
+    "connections=12": {
+      "model": "civilfrontiercore:block/basic_road_corner"
+    },
+    "connections=13": {
+      "model": "civilfrontiercore:block/basic_road_t",
+      "y": 90
+    },
+    "connections=14": {
+      "model": "civilfrontiercore:block/basic_road_t"
+    },
+    "connections=15": {
+      "model": "civilfrontiercore:block/basic_road_crossroads"
     }
   }
 }

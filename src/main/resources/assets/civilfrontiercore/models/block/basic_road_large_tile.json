@@ -1,0 +1,23 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [128, 128],
+	"textures": {
+		"0": "civilfrontiercore:block/basic_road_corner",
+		"particle": "civilfrontiercore:block/basic_road_corner"
+	},
+	"elements": [
+		{
+			"from": [-16, 0, -16],
+			"to": [32, 2.5, 32],
+			"faces": {
+				"north": {"uv": [6, 0, 12, 0.375], "texture": "#0"},
+				"east": {"uv": [6, 0.375, 12, 0.75], "texture": "#0"},
+				"south": {"uv": [6, 0.75, 12, 1.125], "texture": "#0"},
+				"west": {"uv": [6, 1.125, 12, 1.5], "texture": "#0"},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#0"},
+				"down": {"uv": [0, 6, 6, 12], "texture": "#0"}
+			}
+		}
+	]
+}

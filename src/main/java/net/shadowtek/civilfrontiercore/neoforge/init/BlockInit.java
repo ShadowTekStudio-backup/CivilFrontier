@@ -5,11 +5,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.shadowtek.civilfrontiercore.CivilFrontierCoreMod;
 import net.shadowtek.civilfrontiercore.neoforge.block.RoadBlock;
+import net.shadowtek.civilfrontiercore.neoforge.block.RoadCollisionBlock;
 
 import java.util.function.Supplier;
 
@@ -21,7 +23,12 @@ public class BlockInit {
 
     public static final DeferredBlock<Block> ROAD = registerBlockWithoutItem("basic_road",
             () -> new RoadBlock(BlockBehaviour.Properties.of()
-                    .strength(3.0F).sound(SoundType.STONE)));
+                    .strength(3.0F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<Block> ROAD_COLLISION = registerBlockWithoutItem("road_collision",
+            () -> new RoadCollisionBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0F, 3600000.0F).sound(SoundType.STONE).noOcclusion()
+                    .noLootTable().pushReaction(PushReaction.BLOCK)));
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {

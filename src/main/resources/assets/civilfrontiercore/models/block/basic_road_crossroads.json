@@ -1,0 +1,7 @@
+{
+  "parent": "civilfrontiercore:block/basic_road_large_tile",
+  "textures": {
+    "0": "civilfrontiercore:block/basic_road_crossroads",
+    "particle": "civilfrontiercore:block/basic_road_crossroads"
+  }
+}
