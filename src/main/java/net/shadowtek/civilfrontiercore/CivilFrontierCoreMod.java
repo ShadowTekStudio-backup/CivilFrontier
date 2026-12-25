@@ -3,6 +3,7 @@ package net.shadowtek.civilfrontiercore;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.shadowtek.civilfrontiercore.neoforge.command.CityCommands;
 import net.shadowtek.civilfrontiercore.neoforge.init.BlockInit;
 import net.shadowtek.civilfrontiercore.neoforge.init.DataComponentsInit;
 import net.shadowtek.civilfrontiercore.neoforge.init.ItemInit;
@@ -33,7 +34,7 @@ public class CivilFrontierCoreMod {
         DataComponentsInit.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
-
+        NeoForge.EVENT_BUS.addListener(CityCommands::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
     private void commonSetup(FMLCommonSetupEvent event) {
