@@ -1,12 +1,12 @@
 package net.shadowtek.civilfrontiercore;
 
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.shadowtek.civilfrontiercore.neoforge.client.render.TownHallBlockRenderer;
+import net.shadowtek.civilfrontiercore.neoforge.init.*;
 import net.shadowtek.civilfrontiercore.neoforge.command.CityCommands;
-import net.shadowtek.civilfrontiercore.neoforge.init.BlockInit;
-import net.shadowtek.civilfrontiercore.neoforge.init.DataComponentsInit;
-import net.shadowtek.civilfrontiercore.neoforge.init.ItemInit;
+import net.shadowtek.civilfrontiercore.neoforge.network.NetworkHandler;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -30,9 +30,11 @@ public class CivilFrontierCoreMod {
         NeoForge.EVENT_BUS.register(this);
 
         BlockInit.register(modEventBus);
+        BlockEntityInit.register(modEventBus);
         ItemInit.register(modEventBus);
         DataComponentsInit.register(modEventBus);
-
+        MenuTypesInit.register(modEventBus);
+        modEventBus.addListener(NetworkHandler::register);
         modEventBus.addListener(this::addCreative);
         NeoForge.EVENT_BUS.addListener(CityCommands::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -45,7 +47,6 @@ public class CivilFrontierCoreMod {
             event.accept(BlockInit.ROAD);
         }
     }
-
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {

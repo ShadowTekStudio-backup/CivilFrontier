@@ -1,0 +1,88 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.town_hall",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "desk",
+					"pivot": [-7, 3, -6],
+					"cubes": [
+						{"origin": [-8, 3, -7], "size": [17, 12, 1], "uv": [64, 19]},
+						{"origin": [-22, 15, -10], "size": [44, 2, 17], "uv": [0, 0]},
+						{"origin": [9, 1, -7], "size": [10, 14, 12], "uv": [0, 33]},
+						{"origin": [-19, 1, -7], "size": [10, 14, 12], "uv": [44, 33]}
+					]
+				},
+				{
+					"name": "legs",
+					"parent": "desk",
+					"pivot": [9, 0, 5],
+					"cubes": [
+						{"origin": [8, 0, 4], "size": [2, 16, 2], "uv": [32, 91]},
+						{"origin": [8, 0, -8], "size": [2, 16, 2], "uv": [24, 91]},
+						{"origin": [18, 0, -8], "size": [2, 16, 2], "uv": [0, 91]},
+						{"origin": [18, 0, 4], "size": [2, 16, 2], "uv": [16, 91]},
+						{"origin": [-10, 0, 4], "size": [2, 16, 2], "uv": [40, 91]},
+						{"origin": [-20, 0, 4], "size": [2, 16, 2], "uv": [8, 91]},
+						{"origin": [-20, 0, -8], "size": [2, 16, 2], "uv": [88, 32]},
+						{"origin": [-10, 0, -8], "size": [2, 16, 2], "uv": [48, 91]}
+					]
+				},
+				{
+					"name": "drawers",
+					"parent": "desk",
+					"pivot": [-15, 3, 5]
+				},
+				{
+					"name": "drawer1",
+					"parent": "drawers",
+					"pivot": [-15, 3, 5],
+					"cubes": [
+						{"origin": [-17, 3, -6], "size": [6, 4, 12], "uv": [0, 59]}
+					]
+				},
+				{
+					"name": "drawer2",
+					"parent": "drawers",
+					"pivot": [-15, 9, 5],
+					"cubes": [
+						{"origin": [-17, 9, -6], "size": [6, 4, 12], "uv": [36, 59]}
+					]
+				},
+				{
+					"name": "drawer3",
+					"parent": "drawers",
+					"pivot": [13, 9, 5],
+					"cubes": [
+						{"origin": [11, 9, -6], "size": [6, 4, 12], "uv": [72, 59]}
+					]
+				},
+				{
+					"name": "drawer4",
+					"parent": "drawers",
+					"pivot": [13, 3, 5],
+					"cubes": [
+						{"origin": [11, 3, -6], "size": [6, 4, 12], "uv": [0, 75]}
+					]
+				},
+				{
+					"name": "desktop",
+					"pivot": [7, 17, 0],
+					"cubes": [
+						{"origin": [13, 17, -8], "size": [2, 2, 14], "pivot": [14, 17, 0], "rotation": [0, 30, 0], "uv": [36, 75]},
+						{"origin": [16, 17, -8], "size": [2, 2, 14], "pivot": [17, 17, 0], "rotation": [0, 30, 0], "uv": [68, 75]},
+						{"origin": [-10, 17, -8], "size": [18, 0.25, 14], "pivot": [7, 17, 0], "rotation": [0, -10, 0], "uv": [0, 19]}
+					]
+				}
+			]
+		}
+	]
+}

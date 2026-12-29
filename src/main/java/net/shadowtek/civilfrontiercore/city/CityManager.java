@@ -17,6 +17,12 @@ public class CityManager {
     public static void createCity(ServerLevel level, String cityName, GlobalPos cityCentre) {
         CitySavedData.get(level).addCity(new City(cityName, cityCentre));
     }
+    public static void createCityWithUUID(ServerLevel level, String cityName, GlobalPos cityCentre,UUID cityID) {
+        CitySavedData.get(level).addCity(new City(cityName, cityCentre, cityID));
+    }
+    public static void saveChangesFromTownHall(ServerLevel level, City city) {
+        CitySavedData.get(level).updateCity(city);
+    }
 
     public static void deleteCity(ServerLevel level, UUID uuid) {
         @Nullable City city = getCity(level, uuid);

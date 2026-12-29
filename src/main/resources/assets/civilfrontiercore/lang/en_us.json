@@ -1,4 +1,17 @@
 {
+  "civilfrontiercore.hall.name": "City name",
+  "civilfrontiercore.hall.create": "Create City",
+  "civilfrontiercore.hall.rename": "Rename City",
+  "civilfrontiercore.hall.delete": "Delete City",
+  "civilfrontiercore.hall.save": "Confirm Rename",
+  "civilfrontiercore.hall.confirm": "Confirm Deletion",
+  "civilfrontiercore.hall.cancel": "Cancel",
+  "civilfrontiercore.hall.loading": "Loading...",
+  "civilfrontiercore.hall.warning": "Delete this city?",
+  "civilfrontiercore.hall.loss": "All city data and plots will be permanently lost.",
+  "civilfrontiercore.hall.centre": "City centre",
+  "civilfrontiercore.hall.halls": "Town halls",
+  "civilfrontiercore.hall.plots": "Plots",
   "civilfrontiercore.road.cancel": "%s + %s to clear start",
   "civilfrontiercore.road.cleared": "Road start cleared",
   "civilfrontiercore.road.ready": "Right-click to build",
@@ -11,16 +24,5 @@
   "civilfrontiercore.road.overlap": "Road footprints overlap",
   "civilfrontiercore.road.shortage": "Not enough road blocks",
   "civilfrontiercore.road.cost": "%s m   |   Required %s   |   Available %s",
-  "civilfrontiercore.road.creative": "%s m   |   %s new blocks   |   Creative",
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-  "item.examplemod.example_item": "Example Item",
-
-  "examplemod.configuration.title": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",
-  "examplemod.configuration.items": "Item List",
-  "examplemod.configuration.logDirtBlock": "Log Dirt Block",
-  "examplemod.configuration.magicNumberIntroduction": "Magic Number Text",
-  "examplemod.configuration.magicNumber": "Magic Number"
+  "civilfrontiercore.road.creative": "%s m   |   %s new blocks   |   Creative"
 }

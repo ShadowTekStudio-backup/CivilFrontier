@@ -12,6 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.shadowtek.civilfrontiercore.CivilFrontierCoreMod;
 import net.shadowtek.civilfrontiercore.neoforge.block.RoadBlock;
 import net.shadowtek.civilfrontiercore.neoforge.block.RoadCollisionBlock;
+import net.shadowtek.civilfrontiercore.neoforge.block.TownHallBlock;
 
 import java.util.function.Supplier;
 
@@ -23,12 +24,23 @@ public class BlockInit {
 
     public static final DeferredBlock<Block> ROAD = registerBlockWithoutItem("basic_road",
             () -> new RoadBlock(BlockBehaviour.Properties.of()
-                    .strength(3.0F).sound(SoundType.STONE).noOcclusion().pushReaction(PushReaction.BLOCK)));
+                    .strength(3.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<Block> TOWN_HALL = registerBlock("town_hall",
+            () -> new TownHallBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(1.0F)
+                    .noOcclusion()));
 
     public static final DeferredBlock<Block> ROAD_COLLISION = registerBlockWithoutItem("road_collision",
             () -> new RoadCollisionBlock(BlockBehaviour.Properties.of()
-                    .strength(-1.0F, 3600000.0F).sound(SoundType.STONE).noOcclusion()
-                    .noLootTable().pushReaction(PushReaction.BLOCK)));
+                    .strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.STONE).noOcclusion()
+                    .noLootTable()
+                    .pushReaction(PushReaction.BLOCK)));
 
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
