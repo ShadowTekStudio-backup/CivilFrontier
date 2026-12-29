@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -63,10 +64,9 @@ public class TownHallBlockEntity extends BlockEntity implements GeoBlockEntity, 
         return city;
     }
 
-    public void createCity(String name) {
+    public void createCity(ServerPlayer player, String name) {
         if (!(level instanceof ServerLevel server) || getCity() != null) return;
-        UUID id = UUID.randomUUID();
-        CityManager.createCityWithUUID(server, name, GlobalPos.of(server.dimension(), worldPosition), id);
+        UUID id = CityManager.createCity(player, name, GlobalPos.of(server.dimension(), worldPosition));
         registerToCity(id);
     }
 
@@ -77,18 +77,15 @@ public class TownHallBlockEntity extends BlockEntity implements GeoBlockEntity, 
         setChanged();
     }
 
-    public void destroyCity() {
-        if (level instanceof ServerLevel server && getCity() != null) {
-            CityManager.deleteCity(server, registeredCity);
+    public void destroyCity(ServerPlayer player) {
+        if (registeredCity != null && CityManager.deleteCity(player, registeredCity)) {
             registeredCity = null;
             setChanged();
         }
     }
 
-    public void setCityName(String name) {
-        if (level instanceof ServerLevel server && getCity() != null) {
-            CityManager.renameCity(server, registeredCity, name);
-        }
+    public void setCityName(ServerPlayer player, String name) {
+        if (registeredCity != null) CityManager.renameCity(player, registeredCity, name);
     }
 
     public void openDrawers(){

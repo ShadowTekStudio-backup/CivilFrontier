@@ -15,24 +15,36 @@ import java.util.*;
 public class City {
 
     private final UUID cityID;
+    private final UUID founderID;
+    private final String founderName;
     private String name;
     private GlobalPos cityCentre;
 
     private Set<GlobalPos> townHalls = new HashSet<>();
     private Map<BlockPos, Plot> plots = new HashMap<>();
+    private long plotRevision;
 
-    public City(String name, GlobalPos cityCentre) {
-        this.cityID = UUID.randomUUID();
-        this.name = name;
-        this.cityCentre = cityCentre;
+    public long getPlotRevision() {
+        return plotRevision;
     }
-    public City(String name, GlobalPos cityCentre, UUID cityID) {
+
+    public City(String name, GlobalPos cityCentre, UUID cityID, UUID founderID, String founderName) {
         this.name = name;
         this.cityCentre = cityCentre;
         this.cityID = cityID;
+        this.founderID = Objects.requireNonNull(founderID);
+        this.founderName = Objects.requireNonNull(founderName);
     }
 
-    public void setName(String pName) {
+    public boolean isFounder(UUID playerID) {
+        return founderID.equals(playerID) && !founderID.equals(net.minecraft.Util.NIL_UUID);
+    }
+
+    public String getFounderName() {
+        return founderName;
+    }
+
+    void setName(String pName) {
         this.name = pName;
     }
     public String getCityName() {
@@ -71,12 +83,14 @@ public class City {
     }
     public void setPlots(Map<BlockPos, Plot> plots) {
         this.plots = plots;
+        plotRevision++;
     }
     public void removePlot(BlockPos blockPos) {
-        this.plots.remove(blockPos);
+        if (this.plots.remove(blockPos) != null) plotRevision++;
     }
     public void mapPlot(BlockPos blockPos, Plot plot) {
         this.plots.put(blockPos, plot);
+        plotRevision++;
     }
     public void setCityCentre(GlobalPos globalPos) {
         this.cityCentre = globalPos;
@@ -86,6 +100,8 @@ public class City {
 
         CompoundTag compoundTag = new CompoundTag();
         compoundTag.putUUID("cityID", this.cityID);
+        compoundTag.putUUID("founderID", founderID);
+        compoundTag.putString("founderName", founderName);
         compoundTag.putString("name",this.name);
         compoundTag.put("city_centre",this.savePos());
         compoundTag.put("plots",this.savePlots());

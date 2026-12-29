@@ -6,13 +6,13 @@ public enum ZoneType implements StringRepresentable {
     RESIDENTIAL("residential"),
     COMMERCIAL("commercial"),
     INDUSTRIAL("industrial");
-    private String zoneType;
+    private final String zoneType;
     ZoneType(String name) {
         this.zoneType = name;
     }
 
     @Override
     public String getSerializedName() {
-        return "residential";
+        return zoneType;
     }
 }

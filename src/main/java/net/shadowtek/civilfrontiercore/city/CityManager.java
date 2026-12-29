@@ -3,6 +3,7 @@ package net.shadowtek.civilfrontiercore.city;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.shadowtek.civilfrontiercore.city.plot.Plot;
 import net.shadowtek.civilfrontiercore.city.plot.ZoneType;
 
@@ -14,28 +15,28 @@ import java.util.UUID;
 
 public class CityManager {
 
-    public static void createCity(ServerLevel level, String cityName, GlobalPos cityCentre) {
-        CitySavedData.get(level).addCity(new City(cityName, cityCentre));
-    }
-    public static void createCityWithUUID(ServerLevel level, String cityName, GlobalPos cityCentre,UUID cityID) {
-        CitySavedData.get(level).addCity(new City(cityName, cityCentre, cityID));
+    public static UUID createCity(ServerPlayer founder, String cityName, GlobalPos cityCentre) {
+        UUID id = UUID.randomUUID();
+        CitySavedData.get(founder.serverLevel()).addCity(new City(cityName, cityCentre, id,
+                founder.getUUID(), founder.getGameProfile().getName()));
+        return id;
     }
     public static void saveChangesFromTownHall(ServerLevel level, City city) {
         CitySavedData.get(level).updateCity(city);
     }
 
-    public static void deleteCity(ServerLevel level, UUID uuid) {
-        @Nullable City city = getCity(level, uuid);
-        if (city != null) {
-            CitySavedData.get(level).removeCity(city);
-        }
+    public static boolean deleteCity(ServerPlayer player, UUID uuid) {
+        City city = getCity(player.serverLevel(), uuid);
+        if (city == null || !city.isFounder(player.getUUID())) return false;
+        CitySavedData.get(player.serverLevel()).removeCity(city);
+        return true;
     }
 
-    public static void renameCity(ServerLevel level, UUID uuid, String newName) {
-        @Nullable City city = getCity(level, uuid);
-        if (city != null) {
-            CitySavedData.get(level).renameCity(city,newName);
-        }
+    public static boolean renameCity(ServerPlayer player, UUID uuid, String newName) {
+        City city = getCity(player.serverLevel(), uuid);
+        if (city == null || !city.isFounder(player.getUUID())) return false;
+        CitySavedData.get(player.serverLevel()).renameCity(city, newName);
+        return true;
     }
     public static @Nullable City getCity(ServerLevel level, UUID cityId) {
         Map<UUID, City> cities = CitySavedData.get(level).getCities();

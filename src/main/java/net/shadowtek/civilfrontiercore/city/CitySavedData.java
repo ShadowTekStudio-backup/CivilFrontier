@@ -78,7 +78,10 @@ public class CitySavedData extends SavedData {
             ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, dimensionId);
 
             GlobalPos pos = GlobalPos.of(dimension, new BlockPos(x, y, z));
-            City city = new City(cityName,pos,cityID);
+            // Never grant ownership to the first person to open an older save.
+            UUID founder = compoundTag.hasUUID("founderID")
+                    ? compoundTag.getUUID("founderID") : net.minecraft.Util.NIL_UUID;
+            City city = new City(cityName, pos, cityID, founder, compoundTag.getString("founderName"));
             city.load(compoundTag);
             data.cities.put(cityID,city);
         }
@@ -95,7 +98,7 @@ public class CitySavedData extends SavedData {
             setDirty();
         }
     }
-    public void removeCity(City city) {
+    void removeCity(City city) {
         if(cities.containsKey(city.getCityID())) {
             cities.remove(city.getCityID());
             setDirty();
@@ -108,7 +111,7 @@ public class CitySavedData extends SavedData {
         cities.put(city.getCityID(), city);
         setDirty();
     }
-    public void renameCity(City city,String newName) {
+    void renameCity(City city,String newName) {
         if(cities.containsKey(city.getCityID())) {
             cities.remove(city.getCityID());
             city.setName(newName);

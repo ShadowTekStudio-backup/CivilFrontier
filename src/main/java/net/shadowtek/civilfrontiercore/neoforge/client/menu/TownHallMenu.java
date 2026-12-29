@@ -27,7 +27,7 @@ public class TownHallMenu extends AbstractContainerMenu {
         super(MenuTypesInit.TOWN_HALL_MENU.get(), id);
         this.viewer = inventory.player;
         this.hall = hall;
-        data = TownHallMenuData.from(hall.getCity());
+        data = TownHallMenuData.from(hall.getCity(), viewer.getUUID());
         this.access = ContainerLevelAccess.create(viewer.level(), hall.getBlockPos());
     }
 
@@ -68,13 +68,13 @@ public class TownHallMenu extends AbstractContainerMenu {
         if (Objects.equals(request.expectedCity(), city == null ? null : city.getCityID())) {
             switch (request.action()) {
                 case CREATE -> {
-                    if (city == null && validName) hall.createCity(name);
+                    if (city == null && validName) hall.createCity(player, name);
                 }
                 case RENAME -> {
-                    if (city != null && validName) hall.setCityName(name);
+                    if (city != null && validName) hall.setCityName(player, name);
                 }
                 case DELETE -> {
-                    if (city != null) hall.destroyCity();
+                    if (city != null) hall.destroyCity(player);
                 }
             }
         }
@@ -83,7 +83,7 @@ public class TownHallMenu extends AbstractContainerMenu {
     }
 
     private void sync(ServerPlayer player, boolean reply) {
-        TownHallMenuData current = TownHallMenuData.from(hall.getCity());
+        TownHallMenuData current = TownHallMenuData.from(hall.getCity(), player.getUUID());
         if (reply || !current.equals(data)) {
             data = current;
             PacketDistributor.sendToPlayer(player, new UpdateTownHallMenuData(containerId, current, reply));

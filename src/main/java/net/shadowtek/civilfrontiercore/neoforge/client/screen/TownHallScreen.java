@@ -3,6 +3,7 @@ package net.shadowtek.civilfrontiercore.neoforge.client.screen;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -117,6 +118,13 @@ public class TownHallScreen extends AbstractContainerScreen<TownHallMenu> {
         show(save, state == State.RENAMING);
         show(confirm, state == State.CONFIRM_DELETE);
         show(cancel, state == State.RENAMING || state == State.CONFIRM_DELETE);
+        boolean allowed = displayed != null && displayed.canManageCity();
+        rename.active &= allowed;
+        delete.active &= allowed;
+        confirm.active &= allowed;
+        save.active &= allowed;
+        rename.setTooltip(allowed ? null : Tooltip.create(text("founder_only")));
+        delete.setTooltip(allowed ? null : Tooltip.create(text("founder_only")));
         create.active &= !name.getValue().isBlank();
         save.active = save.active && !name.getValue().isBlank() && !name.getValue().strip().equals(displayed.cityName());
     }
@@ -155,18 +163,26 @@ public class TownHallScreen extends AbstractContainerScreen<TownHallMenu> {
             gui.drawString(font, text("warning"), 99, 51, 0x942E24, false);
             gui.drawWordWrap(font, text("loss"), 99, 66, 124, INK);
         } else if (displayed.registered()) {
-            gui.drawString(font, text("centre"), 99, 49, INK, false);
-            String coords = displayed.cityCentre().toShortString();
-            float scale = Math.min(1F, 124F / font.width(coords));
-            gui.pose().pushPose();
-            gui.pose().translate(99, 60, 0);
-            gui.pose().scale(scale, scale, 1);
-            gui.drawString(font, coords, 0, 0, INK, false);
-            gui.pose().popPose();
-            gui.fill(99, 72, 223, 73, 0x40795D3B);
-            stat(gui, "halls", displayed.townHallCount(), 78);
-            stat(gui, "plots", displayed.plots(), 90);
+            gui.drawString(font, text("centre"), 99, 46, INK, false);
+            drawFitted(gui, displayed.cityCentre().toShortString(), 99, 56, 124);
+            gui.fill(99, 66, 223, 67, 0x40795D3B);
+            gui.drawString(font, text("founder"), 99, 69, INK, false);
+            String founder = displayed.founderName().isBlank() ? text("unknown").getString() : displayed.founderName();
+            int width = 120 - font.width(text("founder"));
+            int used = Math.min(width, font.width(founder));
+            drawFitted(gui, founder, 223 - used, 69, used);
+            stat(gui, "halls", displayed.townHallCount(), 80);
+            stat(gui, "plots", displayed.plots(), 91);
         }
+    }
+
+    private void drawFitted(GuiGraphics gui, String value, int x, int y, int width) {
+        float scale = Math.min(1F, (float) width / Math.max(1, font.width(value)));
+        gui.pose().pushPose();
+        gui.pose().translate(x, y, 0);
+        gui.pose().scale(scale, scale, 1);
+        gui.drawString(font, value, 0, 0, INK, false);
+        gui.pose().popPose();
     }
 
     private void stat(GuiGraphics gui, String label, int count, int y) {

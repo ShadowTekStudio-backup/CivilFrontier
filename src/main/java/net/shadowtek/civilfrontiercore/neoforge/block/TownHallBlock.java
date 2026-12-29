@@ -88,7 +88,7 @@ public class TownHallBlock extends BaseEntityBlock {
 
     private void openHall(ServerPlayer player, TownHallBlockEntity hall) {
         hall.openDrawers();
-        player.openMenu(hall, buf -> TownHallMenuData.from(hall.getCity()).write(buf));
+        player.openMenu(hall, buf -> TownHallMenuData.from(hall.getCity(), player.getUUID()).write(buf));
     }
 
     @Override

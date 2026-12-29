@@ -48,17 +48,10 @@ public record Plot(
         return new BlockPos(midX,y,midZ);
     }
     public Boolean contains(BlockPos pos){
-        int minX = southWest.getX();
-        int minZ = southWest.getZ();
-        int maxX = northEast.getX();
-        int maxZ = northEast.getZ();
-        int x = pos.getX();
-        int z = pos.getZ();
-
-        boolean contains = x >= minX && x <= maxX
-                && z >= minZ && z <= maxZ;
-
-        return contains && pos.getY() == northEast.getY();
+        BlockPos centre = getCenter();
+        return pos.getY() == centre.getY()
+                && Math.abs(pos.getX() - centre.getX()) <= RADIUS
+                && Math.abs(pos.getZ() - centre.getZ()) <= RADIUS;
     }
 
     public Boolean intersects(Plot plot){

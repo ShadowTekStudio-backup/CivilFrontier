@@ -136,14 +136,17 @@ public class CityCommands {
                                     var player = context.getSource().getPlayerOrException();
                                     GlobalPos cityCentre = GlobalPos.of(player.level().dimension(),player.blockPosition());
 
-                                    CityManager.createCity(context.getSource().getLevel(), name, cityCentre);
+                                    CityManager.createCity(player, name, cityCentre);
                                     return 1;
                                 })))
                  .then(Commands.literal("delete")
                          .then(Commands.argument("id", UuidArgument.uuid())
                                 .executes(context -> {
                                     UUID id = UuidArgument.getUuid(context, "id");
-                                    CityManager.deleteCity(context.getSource().getLevel(), id);
+                                    if (!CityManager.deleteCity(context.getSource().getPlayerOrException(), id)) {
+                                        context.getSource().sendFailure(Component.translatable("civilfrontiercore.hall.denied"));
+                                        return 0;
+                                    }
                                     return 1;
                                 })))
 
